@@ -1,7 +1,9 @@
 {
   "uuid": "sul-window-mover@sul.local",
-  "name": "Sul Window Mover",
-  "description": "Summon application windows to the touched monitor from Dash to Dock.",
-  "shell-version": ["51"],
-  "version": 1
+  "name": "WindowMover",
+  "description": "Summon application windows to the monitor you are interacting with.",
+  "shell-version": [
+    "51"
+  ],
+  "version": 2
 }
