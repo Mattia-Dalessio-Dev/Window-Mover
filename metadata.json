@@ -3,6 +3,7 @@
   "name": "WindowMover",
   "description": "Summon application windows to the monitor you are interacting with.",
   "shell-version": [
+    "50",
     "51"
   ],
   "version": 2
