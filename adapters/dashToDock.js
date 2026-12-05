@@ -1,4 +1,5 @@
 import Clutter from 'gi://Clutter';
+import St from 'gi://St';
 import GObject from 'gi://GObject';
 import * as Main from 'resource:///org/gnome/shell/ui/main.js';
 import * as PopupMenu from 'resource:///org/gnome/shell/ui/popupMenu.js';
@@ -69,6 +70,18 @@ export default class DashToDockAdapter {
 
             const {DockManager} = await import(uri);
 
+            let PreviewItem = null;
+
+            try {
+                const previewUri = extension.dir
+                    .get_child('windowPreview.js').get_uri();
+
+                const previews = await import(previewUri);
+                PreviewItem = previews.WindowPreviewMenuItem ?? null;
+            } catch (error) {
+                console.warn('WindowMover: native previews unavailable', error);
+            }
+
             if (!this._enabled || generation !== this._generation)
                 return;
 
@@ -79,6 +92,7 @@ export default class DashToDockAdapter {
 
             this._manager = manager;
             this._DockManager = DockManager;
+            this._PreviewItem = PreviewItem;
 
             this._managerSignals.push(
                 manager.connect('docks-ready', () => this._syncDocks()),
@@ -287,13 +301,45 @@ export default class DashToDockAdapter {
             const submenu = new PopupMenu.PopupSubMenuMenuItem(
                 'Bring here');
 
+            if (submenu.menu?.actor)
+                submenu.menu.actor.overlayScrollbars = true;
+
             for (const window of windows) {
+                const activate = () => {
+                    if (getWindows(icon.app).includes(window))
+                        moveWindow(window, monitor());
+                };
+
+                if (this._PreviewItem) {
+                    let item = null;
+
+                    try {
+                        item = new this._PreviewItem(
+                            window, St.Side.LEFT);
+
+                        // Dash to Dock overrides activate() without
+                        // emitting the standard activation signal.
+                        item.activate = () => {
+                            activate();
+                            menu.close();
+                        };
+
+                        // Also handle activation emitted directly,
+                        // e.g. by the preview's dialog handler.
+                        item.connect('activate', activate);
+
+                        submenu.menu.addMenuItem(item);
+                        continue;
+                    } catch (error) {
+                        item?.destroy();
+                        console.warn(
+                            'WindowMover: preview fallback', error);
+                    }
+                }
+
                 submenu.menu.addAction(
                     window.get_title() || icon.app.get_name(),
-                    () => {
-                        if (getWindows(icon.app).includes(window))
-                            moveWindow(window, monitor());
-                    });
+                    activate);
             }
 
             section.addMenuItem(submenu);
@@ -374,6 +420,7 @@ export default class DashToDockAdapter {
         this._managerSignals = [];
         this._manager = null;
         this._DockManager = null;
+        this._PreviewItem = null;
     }
 
     _disconnect(object, id) {
