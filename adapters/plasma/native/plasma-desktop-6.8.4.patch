@@ -1,0 +1,430 @@
+diff --git a/applets/taskmanager/CMakeLists.txt b/applets/taskmanager/CMakeLists.txt
+index 6848151..b8532af 100644
+--- a/applets/taskmanager/CMakeLists.txt
++++ b/applets/taskmanager/CMakeLists.txt
+@@ -1,6 +1,6 @@
+-add_definitions(-DTRANSLATION_DOMAIN=\"plasma_applet_org.kde.plasma.taskmanager\")
++add_definitions(-DTRANSLATION_DOMAIN=\"plasma_applet_io.github.windowmover.taskmanager\")
+ 
+-plasma_add_applet(org.kde.plasma.taskmanager
++plasma_add_applet(io.github.windowmover.taskmanager
+     QML_SOURCES
+         qml/AudioStream.qml
+         qml/ConfigAppearance.qml
+@@ -33,15 +33,15 @@ plasma_add_applet(org.kde.plasma.taskmanager
+     GENERATE_APPLET_CLASS
+ )
+ 
+-kconfig_add_kcfg_files(org.kde.plasma.taskmanager ${CMAKE_SOURCE_DIR}/kcms/recentFiles/kactivitymanagerd_plugins_settings.kcfgc)
++kconfig_add_kcfg_files(io.github.windowmover.taskmanager ${CMAKE_SOURCE_DIR}/kcms/recentFiles/kactivitymanagerd_plugins_settings.kcfgc)
+ 
+-ecm_qt_declare_logging_category(org.kde.plasma.taskmanager
++ecm_qt_declare_logging_category(io.github.windowmover.taskmanager
+     HEADER log_settings.h
+     IDENTIFIER TASKMANAGER_DEBUG
+-    CATEGORY_NAME org.kde.plasma.taskmanager)
++    CATEGORY_NAME io.github.windowmover.taskmanager)
+ 
+ # FIXME Cleanup no longer used libs.
+-target_link_libraries(org.kde.plasma.taskmanager PRIVATE
++target_link_libraries(io.github.windowmover.taskmanager PRIVATE
+                       Qt::Core
+                       Qt::Qml
+                       Qt::Quick
+diff --git a/applets/taskmanager/metadata.json b/applets/taskmanager/metadata.json
+index cbd6c40..399b9ad 100644
+--- a/applets/taskmanager/metadata.json
++++ b/applets/taskmanager/metadata.json
+@@ -4,7 +4,7 @@
+             {
+                 "Email": "hein@kde.org",
+                 "Name": "Eike Hein",
+-                "Name[ar]": "إيكي هين",
++                "Name[ar]": "\u0625\u064a\u0643\u064a \u0647\u064a\u0646",
+                 "Name[az]": "Eike Hein",
+                 "Name[be]": "Eike Hein",
+                 "Name[bg]": "Eike Hein",
+@@ -23,7 +23,7 @@
+                 "Name[fr]": "Eike Hein",
+                 "Name[ga]": "Eike Hein",
+                 "Name[gl]": "Eike Hein",
+-                "Name[he]": "אייק היין",
++                "Name[he]": "\u05d0\u05d9\u05d9\u05e7 \u05d4\u05d9\u05d9\u05df",
+                 "Name[hu]": "Eike Hein",
+                 "Name[ia]": "Eike Hein",
+                 "Name[id]": "Eike Hein",
+@@ -31,7 +31,7 @@
+                 "Name[is]": "Eike Hein",
+                 "Name[it]": "Eike Hein",
+                 "Name[ja]": "Eike Hein",
+-                "Name[ka]": "აიკე ჰაინი",
++                "Name[ka]": "\u10d0\u10d8\u10d9\u10d4 \u10f0\u10d0\u10d8\u10dc\u10d8",
+                 "Name[ko]": "Eike Hein",
+                 "Name[lt]": "Eike Hein",
+                 "Name[lv]": "Eike Hein",
+@@ -39,21 +39,21 @@
+                 "Name[nb]": "Eike Hein",
+                 "Name[nl]": "Eike Hein",
+                 "Name[nn]": "Eike Hein",
+-                "Name[pa]": "ਇਕੀ ਹੀਇਨ",
++                "Name[pa]": "\u0a07\u0a15\u0a40 \u0a39\u0a40\u0a07\u0a28",
+                 "Name[pl]": "Eike Hein",
+                 "Name[pt]": "Eike Hein",
+                 "Name[pt_BR]": "Eike Hein",
+                 "Name[ro]": "Eike Hein",
+                 "Name[ru]": "Eike Hein",
+-                "Name[sa]": "ऐके हेन",
++                "Name[sa]": "\u0910\u0915\u0947 \u0939\u0947\u0928",
+                 "Name[sk]": "Eike Hein",
+                 "Name[sl]": "Eike Hein",
+-                "Name[sr@ijekavian]": "Ајке Хајн",
++                "Name[sr@ijekavian]": "\u0410\u0458\u043a\u0435 \u0425\u0430\u0458\u043d",
+                 "Name[sr@ijekavianlatin]": "Ajke Hajn",
+                 "Name[sr@latin]": "Ajke Hajn",
+-                "Name[sr]": "Ајке Хајн",
++                "Name[sr]": "\u0410\u0458\u043a\u0435 \u0425\u0430\u0458\u043d",
+                 "Name[sv]": "Eike Hein",
+-                "Name[ta]": "எய்கே ஹைன்",
++                "Name[ta]": "\u0b8e\u0baf\u0bcd\u0b95\u0bc7 \u0bb9\u0bc8\u0ba9\u0bcd",
+                 "Name[tr]": "Eike Hein",
+                 "Name[ug]": "Eike Hein",
+                 "Name[uk]": "Eike Hein",
+@@ -64,117 +64,14 @@
+         ],
+         "BugReportUrl": "https://bugs.kde.org/enter_bug.cgi?product=plasmashell&component=Task%20Manager%20and%20Icons-Only%20Task%20Manager%20widgets",
+         "Category": "Windows and Tasks",
+-        "Description": "Window bar displaying icons and text",
+-        "Description[ar]": "شريط نافذة يعرض أيقونات ونص",
+-        "Description[az]": "Nişanları və mətni göstərən pəncərə zolağı",
+-        "Description[be]": "На панэлі акна паказваюцца значкі і тэкст",
+-        "Description[bg]": "Лента на задачите, показваща икони и текст",
+-        "Description[ca@valencia]": "Barra de finestres que mostra les icones i text",
+-        "Description[ca]": "Barra de finestres que mostra les icones i text",
+-        "Description[cs]": "Okenní lišta zobrazující ikony a text",
+-        "Description[da]": "Vinduelinje, som viser ikoner og tekst",
+-        "Description[de]": "Fensterleiste mit Anzeige von Symbolen und Text",
+-        "Description[el]": "Γραμμή παραθύρου που εμφανίζει εικονίδια και κείμενο",
+-        "Description[en_GB]": "Window bar displaying icons and text",
+-        "Description[eo]": "Fenestrobreto montranta piktogramojn kaj tekston",
+-        "Description[es]": "Barra de ventanas que muestra iconos y texto",
+-        "Description[eu]": "Leiho-barra, ikonoak eta testua azaltzen dituela",
+-        "Description[fi]": "Kuvakkeet ja tekstin näyttävä ikkunapalkki",
+-        "Description[fr]": "Barre de fenêtres, avec des icônes et du texte",
+-        "Description[ga]": "Barra fuinneoige a thaispeánann deilbhíní agus téacs",
+-        "Description[gl]": "Barra de xanelas que amosa iconas e texto.",
+-        "Description[he]": "סרגל חלונות המציג סמלים וטקסט",
+-        "Description[hu]": "Ikonokat és szöveget megjelenítő ablaksáv",
+-        "Description[ia]": "Barra de finestra  monstrante  icones e texto",
+-        "Description[id]": "Bilah Jendela menampilkan ikon dan teks",
+-        "Description[is]": "Gluggastika sem birtir tákn og texta",
+-        "Description[it]": "La barra della finestra che visualizza icone e testo",
+-        "Description[ja]": "アイコンとテキストを表示するウィンドウバー",
+-        "Description[ka]": "ფანჯრების პანელი, ხატულებსა და ტექსტის ჩვენებით",
+-        "Description[ko]": "아이콘과 텍스트를 표시하는 창 표시줄",
+-        "Description[lt]": "Langų juosta atvaizduojanti piktogramas ir tekstą",
+-        "Description[lv]": "Loga josla ar ikonām un tekstu",
+-        "Description[nb]": "Vinduslinje med ikon og tekst",
+-        "Description[nl]": "Vensterbalk met pictogrammen en tekst",
+-        "Description[nn]": "Vindaugslinje med ikon og tekst",
+-        "Description[pa]": "ਆਈਕਾਨ ਅਤੇ ਲਿਖਤ ਦਿਖਾਉਣ ਵਾਲੀ ਵਿੰਡੋ ਪੱਟੀ",
+-        "Description[pl]": "Pasek okna wyświetlający ikony i tekst",
+-        "Description[pt]": "Barra de janelas com ícones e texto",
+-        "Description[pt_BR]": "Seletor de janelas estilo barra de tarefas mostrando ícones e texto",
+-        "Description[ro]": "Bară cu ferestre afișând pictograme și text",
+-        "Description[ru]": "Панель переключения окон, использующая значки и текст",
+-        "Description[sa]": "चिह्नानि पाठं च प्रदर्शयति इति विण्डोबार",
+-        "Description[sk]": "Prepínač okien zobrazujúci ikony a text",
+-        "Description[sl]": "Vrstica oken, ki prikazuje ikone in besedilo",
+-        "Description[sr@ijekavian]": "Трака прозора која приказује иконице и текст",
+-        "Description[sr@ijekavianlatin]": "Traka prozora koja prikazuje ikonice i tekst",
+-        "Description[sr@latin]": "Traka prozora koja prikazuje ikonice i tekst",
+-        "Description[sr]": "Трака прозора која приказује иконице и текст",
+-        "Description[sv]": "Fönsterrad som visar ikoner och text",
+-        "Description[ta]": "சின்னங்களையும் பெயர்களையும் காட்டும் பணிப்பட்டை",
+-        "Description[tr]": "Simge ve metin görüntüleyen pencere çubuğu",
+-        "Description[ug]": "كۆزنەك بالداقتا سىنبەلگە ۋە تېكىست كۆرسىتىدۇ",
+-        "Description[uk]": "Панель вікон із показаними піктограмами і текстом",
+-        "Description[zh_CN]": "窗口栏显示图标和文本",
+-        "Description[zh_TW]": "顯示圖示與文字的視窗列",
++        "Description": "Monitor-aware application task manager",
+         "EnabledByDefault": true,
+         "Icon": "preferences-system-windows",
+         "License": "GPL-2.0+",
+-        "Name": "Icons-and-Text Task Manager",
+-        "Name[ar]": "مدير مهامّ بأيقونات ونص",
+-        "Name[az]": "Tapşırıq menecerinin nişanı və mətni",
+-        "Name[be]": "Выгляд кіраўніка задач",
+-        "Name[bg]": "Мениджър на задачи (икони с текст)",
+-        "Name[ca@valencia]": "Gestor de tasques amb icones i text",
+-        "Name[ca]": "Gestor de tasques amb icones i text",
+-        "Name[cs]": "Správce úloh s ikonami a textem",
+-        "Name[da]": "Opgavelinje kun med ikoner og tekst",
+-        "Name[de]": "Fensterleiste mit Symbolen und Text",
+-        "Name[el]": "Διαχείριση εργασιών με εικονίδια και κείμενο",
+-        "Name[en_GB]": "Icons-and-Text Task Manager",
+-        "Name[eo]": "Piktogram-kaj-Teksta Taskadministrilo",
+-        "Name[es]": "Gestor de tareas con iconos y texto",
+-        "Name[eu]": "Ikonoak-eta-Testua dituen ataza-kudeatzailea",
+-        "Name[fi]": "Kuvakkeet ja teksti -tehtävienhallinta",
+-        "Name[fr]": "Gestionnaire de tâches avec icônes et du texte",
+-        "Name[ga]": "Bainisteoir Tascanna Deilbhíní agus Téacs",
+-        "Name[gl]": "Xestor de tarefas de só iconas e texto",
+-        "Name[he]": "מנהל משימות של סמלים וטקסט בלבד",
+-        "Name[hu]": "Ikonos és szöveges feladatkezelő",
+-        "Name[ia]": "Gerente de carga de icone-e-texto",
+-        "Name[id]": "Pengelola Tugas Ikon dan Teks",
+-        "Name[is]": "Verkefnastjóri með táknum og texta",
+-        "Name[it]": "Gestore dei processi solo icone e testo",
+-        "Name[ja]": "タスクマネージャ",
+-        "Name[ka]": "ხატულებიანი-და-ტექსტიანი ამოცანების მმართველი",
+-        "Name[ko]": "아이콘과 텍스트 작업 관리자",
+-        "Name[lt]": "Piktogramų ir teksto užduočių tvarkytuvė",
+-        "Name[lv]": "Ikonu un teksta uzdevumu pārvaldnieks",
+-        "Name[nan_TW@latin]": "Kang-khuè Kuán-lí-khì (Tôo-sī kap Bûn-jī)",
+-        "Name[nb]": "Oppgavebehandler med bare ikoner og tekst",
+-        "Name[nl]": "Takenbeheer met pictogrammen-en-tekst",
+-        "Name[nn]": "Oppgåve­handsamar med ikon og tekst",
+-        "Name[pa]": "ਆਈਕਾਨ-ਤੇ-ਲਿਖਤ ਟਾਸਕ ਮੈਨੇਜਰ",
+-        "Name[pl]": "Ikonowo-tekstowy przełącznik zadań",
+-        "Name[pt]": "Barra de tarefas (texto e ícones)",
+-        "Name[pt_BR]": "Gerenciador de tarefas com ícones e texto",
+-        "Name[ro]": "Gestionar de sarcini cu pictograme și text",
+-        "Name[ru]": "Панель задач (значки и текст)",
+-        "Name[sa]": "चिह्न-पाठ-कार्य-प्रबन्धकः",
+-        "Name[sk]": "Správca úloh s ikonami a textom",
+-        "Name[sl]": "Upravljalnik opravil z ikonami in besedili",
+-        "Name[sr@ijekavian]": "Менаџер задатака са иконицама и текстом",
+-        "Name[sr@ijekavianlatin]": "Menadžer zadataka sa ikonicama i tekstom",
+-        "Name[sr@latin]": "Menadžer zadataka sa ikonicama i tekstom",
+-        "Name[sr]": "Менаџер задатака са иконицама и текстом",
+-        "Name[sv]": "Aktivitetshanterare med ikoner och text",
+-        "Name[ta]": "சின்னங்கள்-மற்றும்-உரை பணி மேலாளி",
+-        "Name[tr]": "Simgeli ve Etiketli Görev Yöneticisi",
+-        "Name[ug]": "سىنبەلگە ۋە تېكىست ۋەزىپە باشقۇرغۇچ",
+-        "Name[uk]": "Керування задачами з піктограмами і текстом",
+-        "Name[zh_CN]": "图标和文本任务管理器",
+-        "Name[zh_TW]": "包含圖示與文字的工作管理員",
+-        "Website": "https://userbase.kde.org/Plasma/Tasks"
++        "Name": "WindowMover Task Manager",
++        "Website": "https://userbase.kde.org/Plasma/Tasks",
++        "Id": "io.github.windowmover.taskmanager",
++        "Version": "0.006-alpha"
+     },
+     "X-Plasma-API-Minimum-Version": "6.0",
+     "X-Plasma-Provides": [
+diff --git a/applets/taskmanager/qml/ConfigAppearance.qml b/applets/taskmanager/qml/ConfigAppearance.qml
+index 2588d5a..198b5e0 100644
+--- a/applets/taskmanager/qml/ConfigAppearance.qml
++++ b/applets/taskmanager/qml/ConfigAppearance.qml
+@@ -18,7 +18,7 @@ KCMUtils.SimpleKCM {
+ 
+     readonly property bool plasmaPaAvailable: Qt.createComponent("PulseAudio.qml").status === Component.Ready
+     readonly property bool plasmoidVertical: Plasmoid.formFactor === PlasmaCore.Types.Vertical
+-    readonly property bool iconOnly: Plasmoid.pluginName === "org.kde.plasma.icontasks"
++    readonly property bool iconOnly: true
+ 
+     property alias cfg_showToolTips: showToolTips.checked
+     property alias cfg_highlightWindows: highlightWindows.checked
+diff --git a/applets/taskmanager/qml/ContextMenu.qml b/applets/taskmanager/qml/ContextMenu.qml
+index 60acd17..7a79db8 100644
+--- a/applets/taskmanager/qml/ContextMenu.qml
++++ b/applets/taskmanager/qml/ContextMenu.qml
+@@ -14,7 +14,7 @@ import org.kde.plasma.extras as PlasmaExtras
+ 
+ import org.kde.taskmanager as TaskManager
+ import org.kde.plasma.private.mpris as Mpris
+-import plasma.applet.org.kde.plasma.taskmanager as TaskManagerApplet
++import plasma.applet.io.github.windowmover.taskmanager as TaskManagerApplet
+ 
+ PlasmaExtras.Menu {
+     id: menu
+diff --git a/applets/taskmanager/qml/GroupDialog.qml b/applets/taskmanager/qml/GroupDialog.qml
+index 8866a24..5d710da 100644
+--- a/applets/taskmanager/qml/GroupDialog.qml
++++ b/applets/taskmanager/qml/GroupDialog.qml
+@@ -13,7 +13,7 @@ import org.kde.plasma.core as PlasmaCore
+ import org.kde.plasma.components as PlasmaComponents3
+ import org.kde.kirigami as Kirigami
+ import org.kde.plasma.plasmoid
+-import plasma.applet.org.kde.plasma.taskmanager as TaskManagerApplet
++import plasma.applet.io.github.windowmover.taskmanager as TaskManagerApplet
+ 
+ PlasmaCore.PopupPlasmaWindow {
+     id: groupDialog
+diff --git a/applets/taskmanager/qml/MouseHandler.qml b/applets/taskmanager/qml/MouseHandler.qml
+index 2fd8586..9b0d6c5 100644
+--- a/applets/taskmanager/qml/MouseHandler.qml
++++ b/applets/taskmanager/qml/MouseHandler.qml
+@@ -8,7 +8,7 @@ import QtQuick
+ 
+ import org.kde.taskmanager as TaskManager
+ import org.kde.plasma.plasmoid
+-import plasma.applet.org.kde.plasma.taskmanager as TaskManagerApplet
++import plasma.applet.io.github.windowmover.taskmanager as TaskManagerApplet
+ 
+ DropArea {
+     id: dropArea
+diff --git a/applets/taskmanager/qml/Task.qml b/applets/taskmanager/qml/Task.qml
+index 6506fca..cad4cee 100644
+--- a/applets/taskmanager/qml/Task.qml
++++ b/applets/taskmanager/qml/Task.qml
+@@ -1,3 +1,5 @@
++import org.kde.plasma.workspace.dbus as DBus
++import QtQuick.Window
+ /*
+     SPDX-FileCopyrightText: 2012-2013 Eike Hein <hein@kde.org>
+     SPDX-FileCopyrightText: 2024 Nate Graham <nate@kde.org>
+@@ -15,7 +17,7 @@ import org.kde.ksvg as KSvg
+ import org.kde.plasma.extras as PlasmaExtras
+ import org.kde.plasma.components as PlasmaComponents3
+ import org.kde.kirigami as Kirigami
+-import plasma.applet.org.kde.plasma.taskmanager as TaskManagerApplet
++import plasma.applet.io.github.windowmover.taskmanager as TaskManagerApplet
+ import org.kde.plasma.plasmoid
+ 
+ import org.kde.taskmanager as TaskManager
+@@ -238,7 +240,7 @@ PlasmaCore.ToolTipArea {
+ 
+     onSmartLauncherEnabledChanged: {
+         if (smartLauncherEnabled && !smartLauncherItem) {
+-            const component = Qt.createComponent("plasma.applet.org.kde.plasma.taskmanager", "SmartLauncherItem");
++            const component = Qt.createComponent("plasma.applet.io.github.windowmover.taskmanager", "SmartLauncherItem");
+             const smartLauncher = component.createObject(task);
+             component.destroy();
+ 
+@@ -423,6 +425,74 @@ PlasmaCore.ToolTipArea {
+         onTapped: (eventPoint, button) => leftClick()
+ 
+         function leftClick(): void {
++            const modifiers = point.modifiers;
++
++            const touch =
++                point.device &&
++                point.device.type === PointerDevice.TouchScreen;
++
++            const shift = !!(modifiers & Qt.ShiftModifier);
++            const control = !!(modifiers & Qt.ControlModifier);
++
++            if (touch || shift) {
++                let ids = Array.from(model.WinIdList || []);
++
++                if (ids.length > 0 && task.Screen.name) {
++                    if (!(shift && control)) {
++                        let newest = null;
++                        let newestTime = -Infinity;
++                        const parentIndex = modelIndex();
++
++                        for (let i = 0;
++                             i < tasksModel.rowCount(parentIndex);
++                             i++) {
++                            const child = tasksModel.index(
++                                i, 0, parentIndex
++                            );
++
++                            const activated = tasksModel.data(
++                                child,
++                                TaskManager.AbstractTasksModel.LastActivated
++                            );
++
++                            const childIds = tasksModel.data(
++                                child,
++                                TaskManager.AbstractTasksModel.WinIdList
++                            );
++
++                            const time = new Date(activated).getTime();
++
++                            if (childIds && childIds.length &&
++                                (newest === null || time > newestTime)) {
++                                newest = childIds[0];
++                                newestTime = time;
++                            }
++                        }
++
++                        ids = [newest || ids[0]];
++                    }
++
++                    const payload = JSON.stringify({
++                        windows: ids.map(id => String(id)),
++                        output: task.Screen.name,
++                        activate: true
++                    });
++
++                    DBus.SessionBus.asyncCall({
++                        service: "io.github.windowmover.Bridge",
++                        path: "/io/github/windowmover/Bridge",
++                        iface: "io.github.windowmover.Bridge",
++                        member: "Move",
++                        arguments: [payload],
++                        signature: "(s)"
++                    });
++
++                    console.log("WindowMover: " + payload);
++                    return;
++                }
++            }
++
++
+             if (task.active) {
+                 task.hideToolTip();
+             }
+diff --git a/applets/taskmanager/qml/TaskBadgeOverlay.qml b/applets/taskmanager/qml/TaskBadgeOverlay.qml
+index 4dfada9..75c8412 100644
+--- a/applets/taskmanager/qml/TaskBadgeOverlay.qml
++++ b/applets/taskmanager/qml/TaskBadgeOverlay.qml
+@@ -15,7 +15,7 @@ Item {
+     readonly property bool verySmallIcon:
+         icon.width < Kirigami.Units.iconSizes.smallMedium ||
+         icon.height < Kirigami.Units.iconSizes.smallMedium
+-    readonly property bool shiftBadgeDown: (Plasmoid.pluginName === "org.kde.plasma.icontasks") && task.audioStreamIcon !== null
++    readonly property bool shiftBadgeDown: (true) && task.audioStreamIcon !== null
+     readonly property int badgeMaskY: shiftBadgeDown ? root.height - badgeRect.height : 0
+     readonly property int offset: Math.round(Math.max(Kirigami.Units.smallSpacing / 2, badgeMask.width / 32))
+     readonly property int extraHorizontalOffset: verySmallIcon && badgeRect.text.length > 2 ? -2 : 0
+diff --git a/applets/taskmanager/qml/TaskList.qml b/applets/taskmanager/qml/TaskList.qml
+index 9c21303..2d2e931 100644
+--- a/applets/taskmanager/qml/TaskList.qml
++++ b/applets/taskmanager/qml/TaskList.qml
+@@ -9,7 +9,7 @@ import QtQuick.Layouts
+ 
+ import org.kde.plasma.plasmoid
+ import org.kde.plasma.core as PlasmaCore
+-import plasma.applet.org.kde.plasma.taskmanager as TaskManagerApplet
++import plasma.applet.io.github.windowmover.taskmanager as TaskManagerApplet
+ 
+ GridLayout {
+     property bool animating: false
+diff --git a/applets/taskmanager/qml/TaskProgressOverlay.qml b/applets/taskmanager/qml/TaskProgressOverlay.qml
+index 5068290..b70de33 100644
+--- a/applets/taskmanager/qml/TaskProgressOverlay.qml
++++ b/applets/taskmanager/qml/TaskProgressOverlay.qml
+@@ -10,7 +10,7 @@ import QtQuick.Templates as T
+ import org.kde.ksvg as KSvg
+ import org.kde.plasma.plasmoid
+ 
+-import plasma.applet.org.kde.plasma.taskmanager as TaskManagerApplet
++import plasma.applet.io.github.windowmover.taskmanager as TaskManagerApplet
+ 
+ T.ProgressBar {
+     id: control
+diff --git a/applets/taskmanager/qml/main.qml b/applets/taskmanager/qml/main.qml
+index 969460c..2b77dde 100644
+--- a/applets/taskmanager/qml/main.qml
++++ b/applets/taskmanager/qml/main.qml
+@@ -18,7 +18,7 @@ import org.kde.kirigami as Kirigami
+ import org.kde.plasma.workspace.trianglemousefilter
+ 
+ import org.kde.taskmanager as TaskManager
+-import plasma.applet.org.kde.plasma.taskmanager as TaskManagerApplet
++import plasma.applet.io.github.windowmover.taskmanager as TaskManagerApplet
+ import org.kde.plasma.workspace.dbus as DBus
+ 
+ PlasmoidItem {
+@@ -32,7 +32,7 @@ PlasmoidItem {
+ 
+     readonly property bool shouldShrinkToZero: tasksModel.count === 0
+     readonly property bool vertical: Plasmoid.formFactor === PlasmaCore.Types.Vertical
+-    readonly property bool iconsOnly: Plasmoid.pluginName === "org.kde.plasma.icontasks"
++    readonly property bool iconsOnly: true
+ 
+     property Task toolTipOpenedByClick
+     property Task toolTipAreaItem

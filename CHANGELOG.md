@@ -1,5 +1,22 @@
 # Changelog
 
+## 0.006-alpha
+
+### Added
+- Experimental KDE Plasma 6.8.4 support.
+- Native Plasma task manager adapter.
+- Declarative KWin window movement backend.
+- Session-local D-Bus bridge.
+- Persistent systemd user service.
+- Reproducible native applet builder.
+- User-local installer.
+- Mixed-DPI physical and virtual display testing.
+
+### Compatibility
+- KDE Plasma / KWin Wayland 6.8.4.
+- Existing GNOME 0.005 implementation retained unchanged.
+- KDE backend remains experimental.
+
 ## 0.005
 
 ### Added

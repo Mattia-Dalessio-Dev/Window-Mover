@@ -1,6 +1,8 @@
 # WindowMover
 
-**Current version: 0.005**
+**Stable GNOME version: 0.005**
+
+**Experimental KDE version: 0.006-alpha**
 
 A GNOME Shell extension that lets you summon application
 windows to the monitor you are interacting with.
@@ -71,7 +73,9 @@ Install the extension:
 
     mkdir -p "$DEST"
     cp extension.js metadata.json "$DEST/"
-    cp -r core adapters "$DEST/"
+    cp -r core "$DEST/"
+    mkdir -p "$DEST/adapters"
+    cp adapters/dashToDock.js "$DEST/adapters/"
 
 Log out and log back in, then enable WindowMover:
 
@@ -106,9 +110,20 @@ implementations to be introduced without rewriting the core.
 WindowMover does not require modifications to Dash to Dock
 or GNOME Shell system files.
 
+
+## KDE Plasma support
+
+WindowMover now includes experimental native KDE Plasma
+and KWin Wayland support.
+
+The KDE backend is independent of the GNOME extension
+and is currently tested against Plasma 6.8.4.
+
+See the [KDE installation and compatibility guide](adapters/plasma/native/README.md).
+
 ## Roadmap
 
-- KDE Plasma / KWin support.
+- Complete KDE Plasma feature parity and broader compatibility.
 - Compositor-independent core interfaces.
 - Additional dock integrations.
 - Independent window previews.
