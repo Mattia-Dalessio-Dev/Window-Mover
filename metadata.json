@@ -1,10 +1,12 @@
 {
-  "uuid": "sul-window-mover@sul.local",
+  "uuid": "windowmover@mattia-dalessio-dev",
   "name": "WindowMover",
   "description": "Summon application windows to the monitor you are interacting with.",
   "shell-version": [
     "50",
     "51"
   ],
-  "version": 2
+  "version": 3,
+  "version-name": "0.005",
+  "url": "https://github.com/Mattia-Dalessio-Dev/Window-Mover"
 }

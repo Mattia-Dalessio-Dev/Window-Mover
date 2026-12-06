@@ -1,5 +1,7 @@
 # WindowMover
 
+**Current version: 0.005**
+
 A GNOME Shell extension that lets you summon application
 windows to the monitor you are interacting with.
 
@@ -14,6 +16,9 @@ and remote desktop setups.
 - Select individual windows through the native dock menu.
 - Restore and activate selected minimized windows.
 - Touchscreen support.
+- Native window thumbnail previews.
+- Automatic window fitting to the destination monitor.
+- Preservation of fullscreen, maximized and tiled window states.
 - Event-driven operation without periodic actor-tree scanning.
 - Automatic reconnection when Dash to Dock is restarted.
 
@@ -27,7 +32,9 @@ and remote desktop setups.
 | Right Click | Access native window movement options |
 
 When an application has multiple windows, the **Bring here**
-submenu allows you to select a specific window by its title.
+submenu allows you to select a specific window using native
+thumbnail previews. Window titles are used as a fallback
+when native previews are unavailable.
 
 **Bring all here** moves all eligible application windows
 to the monitor containing the dock.
@@ -59,7 +66,7 @@ Clone this repository:
 
 Install the extension:
 
-    UUID="sul-window-mover@sul.local"
+    UUID="windowmover@mattia-dalessio-dev"
     DEST="$HOME/.local/share/gnome-shell/extensions/$UUID"
 
     mkdir -p "$DEST"
@@ -68,15 +75,15 @@ Install the extension:
 
 Log out and log back in, then enable WindowMover:
 
-    gnome-extensions enable sul-window-mover@sul.local
+    gnome-extensions enable windowmover@mattia-dalessio-dev
 
-The original extension UUID is retained for compatibility
-with previous installations.
+Disable any previous WindowMover installation before enabling
+this version. The extension uses a new independent UUID.
 
 ## Removal
 
-    gnome-extensions disable sul-window-mover@sul.local
-    gnome-extensions uninstall sul-window-mover@sul.local
+    gnome-extensions disable windowmover@mattia-dalessio-dev
+    gnome-extensions uninstall windowmover@mattia-dalessio-dev
 
 ## Architecture
 
@@ -101,13 +108,10 @@ or GNOME Shell system files.
 
 ## Roadmap
 
+- KDE Plasma / KWin support.
+- Compositor-independent core interfaces.
 - Additional dock integrations.
+- Independent window previews.
 - Configurable input shortcuts.
 - Interaction-aware placement of GNOME system dialogs,
   including authentication prompts.
-
-## History
-
-Originally developed as Sul Window Mover, the project has
-evolved into WindowMover, an independent general-purpose
-GNOME Shell extension.
